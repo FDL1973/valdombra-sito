@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Occhio di Valdombra</title>
+    <meta name="description" content="Gioca nel browser a L'Occhio di Valdombra, dungeon crawler a griglia in tempo reale con pausa, dipinto ad acquerello." />
+    <base href="./" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="_framework/dotnet.iz39vt2bbl.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-kpBQ4NDzjcnAUlefmHlhbXMWfBfV4Jpv7P5CI2zCeu8=" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.iz39vt2bbl.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.fj9f2x527u.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/dotnet.iz39vt2bbl.js": "sha256-kpBQ4NDzjcnAUlefmHlhbXMWfBfV4Jpv7P5CI2zCeu8=",
+    "./_framework/dotnet.js": "sha256-kpBQ4NDzjcnAUlefmHlhbXMWfBfV4Jpv7P5CI2zCeu8=",
+    "./_framework/dotnet.native.fj9f2x527u.js": "sha256-CxSEgwmsHC9BvErXP/UC6dZqY+udu1g8RCs31zLmoFE=",
+    "./_framework/dotnet.native.js": "sha256-CxSEgwmsHC9BvErXP/UC6dZqY+udu1g8RCs31zLmoFE=",
+    "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="loading">
+            <div class="cartouche small"><span>L'Occhio di Valdombra</span></div>
+            <p>Caricamento del gioco…</p>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        Si è verificato un errore.
+        <a href="." class="reload">Ricarica</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script>
+        // La tastiera resta al gioco: i pulsanti non rubano il focus, spazio e frecce non fanno scorrere la pagina
+        document.addEventListener("mousedown", e => { if (e.target.closest(".game button")) e.preventDefault(); });
+        document.addEventListener("keydown", e => {
+            if (e.target.closest && e.target.closest("input, select")) return;
+            if (document.querySelector(".game") && ["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
+        });
+    </script>
+    <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
+</body>
+
+</html>

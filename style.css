@@ -125,6 +125,24 @@ h1, h2, h3 { font-family: var(--serif-title); font-weight: normal; color: var(--
 }
 .viewframe img { width: 100%; margin: -6px 0; }
 
+.menu a.play { border-image-source: url("img/ui/ui_button_active.png"); color: var(--wood-dark); text-shadow: 0 1px 0 rgba(255, 240, 200, .4); font-weight: 600; }
+
+.cta { margin: 22px 0 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.play-button {
+  display: inline-block;
+  padding: 4px 26px;
+  font-family: var(--serif-title);
+  font-size: 1.6rem;
+  color: var(--wood-dark);
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, .45);
+  border: 16px solid transparent;
+  border-image: url("img/ui/ui_button_active.png") 22 24 fill / 16px 17px stretch;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5));
+}
+.play-button:hover { filter: drop-shadow(0 6px 14px rgba(230, 180, 94, .45)) brightness(1.08); color: #000; }
+.cta-note { max-width: 560px; font-size: .95rem; color: var(--ink-soft); font-style: italic; }
+
 .platforms {
   display: flex;
   flex-wrap: wrap;
