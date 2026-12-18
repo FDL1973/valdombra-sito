@@ -1,0 +1,293 @@
+/* L'Occhio di Valdombra: stessa tavolozza e stessi pezzi grafici dell'interfaccia del gioco (Theme.cs, Assets/UI). */
+:root {
+  --desk: #281b13;
+  --paper: #482819;
+  --paper-light: #2c1a11;
+  --wood-dark: #140d08;
+  --gilt: #c6984c;
+  --ink: #ecdcba;
+  --ink-soft: #b29e7e;
+  --ink-faint: #766652;
+  --ochre: #e6b45e;
+  --moss: #70a24c;
+  --serif-title: "IM Fell English", "Palatino Linotype", Georgia, serif;
+  --serif: "EB Garamond", "Palatino Linotype", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  background: var(--desk) url("img/ui/ui_background.png") repeat;
+  background-size: 320px;
+}
+
+a { color: var(--ochre); }
+a:hover { color: #ffd38a; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { font-family: var(--serif-title); font-weight: normal; color: var(--ochre); line-height: 1.2; }
+
+/* ---------- Testata ---------- */
+
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 16px 8px;
+  text-align: center;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Pulsanti di legno a 9 pezzi (ui_button.png: angoli 24x22 su 96 di altezza) */
+.menu a, .plate {
+  display: inline-block;
+  padding: 6px 22px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 1rem;
+  text-shadow: 1px 1px 0 var(--wood-dark);
+  border: 12px solid transparent;
+  border-image: url("img/ui/ui_button.png") 22 24 fill / 11px 12px stretch;
+  padding: 0 8px;
+  line-height: 1.6;
+}
+.menu a:hover { border-image-source: url("img/ui/ui_button_active.png"); color: #fff6e0; }
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hero-eye {
+  width: clamp(80px, 14vw, 160px);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .6));
+}
+
+/* Il cartiglio di pergamena del titolo, con la scritta sopra (come nel gioco) */
+.cartouche {
+  margin: 0;
+  width: min(720px, 72vw);
+  aspect-ratio: 1024 / 314;
+  background: url("img/ui/ui_title.png") center / contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cartouche span {
+  display: block;
+  padding-top: 5%;
+  font-family: var(--serif-title);
+  font-style: italic;
+  font-size: clamp(1.4rem, 4.6vw, 3.1rem);
+  color: var(--wood-dark);
+  text-shadow: 0 1px 0 rgba(255, 245, 220, .5);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.divider {
+  width: min(560px, 90%);
+  margin: 8px auto 16px;
+  opacity: .95;
+}
+
+/* Cornice intagliata della visuale (ui_viewframe.png: apertura a 36 px dal bordo, angoli di 100) */
+.viewframe {
+  margin: 0 auto;
+  max-width: 980px;
+  border: 24px solid transparent;
+  border-image: url("img/ui/ui_viewframe.png") 100 / 64px stretch;
+  background: #000;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+}
+.viewframe img { width: 100%; margin: -6px 0; }
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0 8px;
+}
+.plate { border-image-source: url("img/ui/ui_button_active.png"); color: var(--wood-dark); text-shadow: 0 1px 0 rgba(255, 240, 200, .4); font-weight: 600; }
+
+/* ---------- Pannelli di cuoio (ui_panel.png: angoli di 36 su 256) ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+}
+
+.panel {
+  margin: 28px 0;
+  padding: 18px 28px 26px;
+  border: 26px solid transparent;
+  border-image: url("img/ui/ui_panel.png") 36 fill / 26px stretch;
+  scroll-margin-top: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  text-align: center;
+}
+.panel h2::after {
+  content: "";
+  display: block;
+  height: 18px;
+  margin: 6px auto 0;
+  width: min(420px, 80%);
+  background: url("img/ui/ui_divider.png") center / contain no-repeat;
+}
+
+.lead { font-size: 1.22rem; }
+p { color: var(--ink); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.feature {
+  padding: 12px 16px 6px;
+  background: rgba(20, 13, 8, .35);
+  border: 1px solid rgba(198, 152, 76, .45);
+  border-radius: 6px;
+}
+.feature h3 { margin: 0 0 4px; font-size: 1.3rem; }
+.feature p { margin: 0 0 8px; color: var(--ink-soft); font-size: 1.02rem; }
+
+/* ---------- Immagini ---------- */
+
+.shot { margin: 0 0 22px; }
+.shot img {
+  width: 100%;
+  border: 3px solid var(--wood-dark);
+  outline: 1px solid rgba(198, 152, 76, .55);
+  outline-offset: -5px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .5);
+  background: #000;
+}
+.shot a { display: block; }
+.shot figcaption {
+  margin-top: 6px;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.strip img { margin-bottom: 6px; }
+
+.gallery { display: grid; gap: 16px; margin-bottom: 6px; }
+.gallery.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.gallery.panels img { aspect-ratio: 570 / 552; object-fit: cover; }
+
+/* ---------- Bestiario ed eroi ---------- */
+
+.bestiary, .portraits {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.bestiary { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.bestiary li {
+  text-align: center;
+  padding: 8px 6px 10px;
+  background: radial-gradient(ellipse at 50% 80%, rgba(0, 0, 0, .45), rgba(0, 0, 0, .12) 70%);
+  border: 1px solid rgba(198, 152, 76, .35);
+  border-radius: 6px;
+}
+.bestiary img { margin: 0 auto; width: 100%; max-width: 170px; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .55)); }
+.bestiary span, .portraits span { display: block; color: var(--ink); font-size: 1rem; margin-top: 2px; }
+.bestiary .boss { grid-column: span 2; border-color: var(--ochre); }
+.bestiary .boss span { color: var(--ochre); font-family: var(--serif-title); font-size: 1.25rem; }
+
+.portraits { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.portraits li { text-align: center; }
+/* Cornice intagliata del ritratto (ui_portrait_frame.png: apertura a 27 px su 256) */
+.portraits img {
+  width: 100%;
+  border: 12px solid transparent;
+  border-image: url("img/ui/ui_portrait_frame.png") 30 / 12px stretch;
+  background: var(--wood-dark);
+}
+
+/* ---------- Comandi ---------- */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.controls h3 { margin: 4px 0 8px; font-size: 1.4rem; }
+.controls dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+.controls dt { color: var(--ink); text-align: right; }
+.controls dd { margin: 0; color: var(--ink-soft); }
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 0 6px;
+  font-family: var(--serif);
+  font-size: .95rem;
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(#6d4a2c, #3e2817);
+  border: 1px solid var(--wood-dark);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 190, .25);
+}
+
+/* ---------- Piede ---------- */
+
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+footer p { color: var(--ink-soft); margin: 6px 0; }
+.legal { font-size: .9rem; color: var(--ink-faint); }
+
+@media (max-width: 640px) {
+  body { font-size: 1.05rem; }
+  .panel { padding: 8px 4px 14px; border-width: 18px; border-image-width: 18px; }
+  .hero-top { flex-direction: column; gap: 0; }
+  .cartouche { width: 92vw; }
+  .bestiary { grid-template-columns: repeat(2, 1fr); }
+  .controls dt { text-align: left; }
+  .controls dl { grid-template-columns: 1fr; gap: 0 0; }
+  .controls dd { margin-bottom: 8px; }
+}
