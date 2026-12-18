@@ -1,0 +1,2 @@
+# Build del gioco: i file vanno pubblicati byte per byte (Blazor ne verifica l impronta SHA-256)
+gioca/** -text
