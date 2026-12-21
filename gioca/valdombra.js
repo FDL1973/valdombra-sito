@@ -178,3 +178,12 @@ export function storageSet(key, value) {
 export function storageRemove(key) {
   try { localStorage.removeItem(key); } catch { /* niente */ }
 }
+
+// ---------- Impaginazione da telefono ----------
+
+// Stessa condizione delle regole "compatte" di app.css: telefono in verticale o in orizzontale
+const compactQuery = matchMedia("(orientation: portrait) and (max-width: 900px), (max-height: 520px)");
+
+export function compact() {
+  return compactQuery.matches;
+}

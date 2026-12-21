@@ -2,17 +2,19 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#281b13">
   <title>L'Occhio di Valdombra</title>
-  <meta name="description" content="Un dungeon crawler a griglia in tempo reale con pausa, dipinto ad acquerello: quattro eroi, dodici piani sotto la città, un occhio che non dorme. Per Windows e Android.">
+  <meta name="description" content="Un dungeon crawler a griglia in tempo reale con pausa, dipinto ad acquerello: quattro eroi, dodici piani sotto la città, un occhio che non dorme. Si gioca nel browser, anche da iPhone e Android, oppure su Windows.">
   <meta property="og:title" content="L'Occhio di Valdombra">
-  <meta property="og:description" content="Dungeon crawler a griglia in tempo reale con pausa, dipinto ad acquerello. Windows e Android.">
+  <meta property="og:description" content="Dungeon crawler a griglia in tempo reale con pausa, dipinto ad acquerello. Nel browser, su Windows e su Android.">
   <meta property="og:image" content="img/screen/vista-minotauro.webp">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="gioca/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -39,12 +41,13 @@
 
   <p class="cta">
     <a class="play-button" href="gioca/">Gioca nel browser</a>
-    <span class="cta-note">Gratis, senza installare nulla: il primo caricamento scarica circa 30 MB. Meglio con tastiera e mouse; su telefono si gioca toccando.</span>
+    <span class="cta-note">Gratis, senza installare nulla: su computer con tastiera e mouse, su iPhone, Android e tablet toccando, in verticale o in orizzontale. Il primo caricamento scarica circa 30 MB: meglio farlo con il Wi-Fi.</span>
   </p>
 
   <p class="platforms">
+    <span class="plate">Browser</span>
+    <span class="plate">iPhone e Android</span>
     <span class="plate">Windows</span>
-    <span class="plate">Android</span>
     <span class="plate">Regole 2024 · SRD 5.2</span>
   </p>
 </header>
@@ -83,8 +86,8 @@
       <p>Mostri, pareti, ritratti, interfaccia ed effetti magici sono dipinti nello stesso stile da libro illustrato. I 22 mostri attaccano, accusano i colpi e cadono con animazioni disegnate.</p>
     </article>
     <article class="feature">
-      <h3>Windows e Android</h3>
-      <p>Lo stesso gioco su PC e su telefono. Su Android si gioca in verticale o in orizzontale, toccando la visuale per muoversi e i ritratti per scegliere a chi lanciare un incantesimo.</p>
+      <h3>Nel browser, su PC e su telefono</h3>
+      <p>Lo stesso gioco nel browser, su Windows e come app Android. Sul telefono si gioca in verticale o in orizzontale, toccando la visuale per muoversi e i ritratti per scegliere a chi lanciare un incantesimo.</p>
     </article>
     <article class="feature">
       <h3>Ogni discesa è diversa</h3>
@@ -203,7 +206,8 @@
   <h2>Comandi</h2>
   <div class="controls">
     <div>
-      <h3>Windows</h3>
+      <h3>Tastiera</h3>
+      <p class="controls-note">Su Windows e nel browser del computer.</p>
       <dl>
         <dt><kbd>W</kbd> <kbd>↑</kbd></dt><dd>avanti</dd>
         <dt><kbd>S</kbd> <kbd>↓</kbd></dt><dd>indietro</dd>
@@ -217,14 +221,17 @@
       </dl>
     </div>
     <div>
-      <h3>Android</h3>
+      <h3>Tocco</h3>
+      <p class="controls-note">Su iPhone, Android e tablet, nel browser o nell'app Android.</p>
       <dl>
         <dt>Trascina sulla visuale</dt><dd>avanti, indietro, gira</dd>
         <dt>Tocca la visuale</dt><dd>interagisci</dd>
         <dt>Tocca un eroe</dt><dd>attacca</dd>
-        <dt>Tocco lungo o ≡</dt><dd>poteri e incantesimi</dd>
-        <dt>Pulsantiera</dt><dd>frecce, Usa, Cerca, Mappa, Zaino, Riposo</dd>
+        <dt>Poteri sotto l'eroe</dt><dd>poteri e incantesimi (nell'app anche col tocco lungo)</dd>
+        <dt>Frecce in basso</dt><dd>muoversi, girare, usare</dd>
+        <dt>Azioni, Zaino, Scheda, Mappa, Altro</dt><dd>si aprono come un foglio sopra il gioco</dd>
         <dt>Ruota il telefono</dt><dd>verticale o orizzontale</dd>
+        <dt>Schermata Home</dt><dd>su iPhone Condividi, poi Aggiungi alla schermata Home; su Android dal menu del browser, Aggiungi a schermata Home: il gioco si apre a tutto schermo</dd>
       </dl>
     </div>
   </div>

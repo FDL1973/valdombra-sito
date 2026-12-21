@@ -272,6 +272,7 @@ p { color: var(--ink); }
   margin: 0;
 }
 .controls dt { color: var(--ink); text-align: right; }
+.controls-note { margin: -4px 0 10px; color: var(--ink-soft); font-size: .95rem; font-style: italic; }
 .controls dd { margin: 0; color: var(--ink-soft); }
 kbd {
   display: inline-block;
@@ -299,8 +300,38 @@ footer {
 footer p { color: var(--ink-soft); margin: 6px 0; }
 .legal { font-size: .9rem; color: var(--ink-faint); }
 
+/* Tocco: niente stati hover appiccicosi, bersagli comodi */
+@media (pointer: coarse) {
+  .menu a { line-height: 2.2; }
+  .menu a:hover { border-image-source: url("img/ui/ui_button.png"); color: var(--ink); }
+  .menu a.play:hover { border-image-source: url("img/ui/ui_button_active.png"); color: var(--wood-dark); }
+  a, .play-button { -webkit-tap-highlight-color: rgba(230, 180, 94, .2); }
+  /* Su schermo a tocco i comandi a tocco vengono prima della tastiera */
+  .controls > div:nth-child(2) { order: -1; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 1.05rem; }
+  .hero { display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); }
+  /* Il menu sta su una riga che scorre di lato, "Gioca" sempre per primo */
+  .menu {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * max(12px, env(safe-area-inset-left))) 4px;
+    padding: 0 12px;
+    scroll-padding-inline: 12px;
+  }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a { flex: none; }
+  .hero-eye { width: 96px; }
+  /* Su telefono il pulsante per giocare viene prima dell'immagine, nella prima schermata */
+  .cta { order: 1; margin-top: 10px; }
+  .viewframe { order: 2; margin-top: 16px; }
+  .platforms { order: 3; }
+  .play-button { font-size: 1.4rem; padding: 8px 22px; }
+  footer { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
   .panel { padding: 8px 4px 14px; border-width: 18px; border-image-width: 18px; }
   .hero-top { flex-direction: column; gap: 0; }
   .cartouche { width: 92vw; }
@@ -308,4 +339,14 @@ footer p { color: var(--ink-soft); margin: 6px 0; }
   .controls dt { text-align: left; }
   .controls dl { grid-template-columns: 1fr; gap: 0 0; }
   .controls dd { margin-bottom: 8px; }
+}
+
+/* Telefono in orizzontale: testata più bassa e immagine commisurata all'altezza dello schermo */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { padding-top: max(10px, env(safe-area-inset-top)); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .hero-eye { width: 80px; }
+  .cartouche { width: min(440px, 52vw); }
+  .tagline { margin: 4px 0; }
+  .viewframe { max-width: 130vh; margin-left: auto; margin-right: auto; }
+  .panel { margin-left: max(12px, env(safe-area-inset-left)); margin-right: max(12px, env(safe-area-inset-right)); }
 }
