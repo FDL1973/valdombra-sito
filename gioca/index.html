@@ -57,6 +57,16 @@
     <script>
         // La tastiera resta al gioco: i pulsanti non rubano il focus, spazio e frecce non fanno scorrere la pagina
         document.addEventListener("mousedown", e => { if (e.target.closest(".game button")) e.preventDefault(); });
+        // Sul telefono, durante la partita, un trascinamento non deve far scorrere o ricaricare la pagina:
+        // si lascia scorrere solo dentro il registro e i pannelli (per i browser che ignorano overscroll-behavior)
+        document.addEventListener("touchmove", e => {
+            if (e.touches.length > 1) return;
+            const t = e.target;
+            if (!t.closest || !t.closest(".game")) return;
+            const box = t.closest(".log, .side-body");
+            if (box && box.scrollHeight > box.clientHeight) return;
+            e.preventDefault();
+        }, { passive: false });
         document.addEventListener("keydown", e => {
             if (e.target.closest && e.target.closest("input, select")) return;
             if (document.querySelector(".game") && ["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();

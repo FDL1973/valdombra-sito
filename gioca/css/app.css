@@ -334,6 +334,15 @@ html { -webkit-text-size-adjust: 100%; }
 .game { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .game .log { -webkit-user-select: text; user-select: text; }
 button, .card { touch-action: manipulation; }
+
+/*
+  Niente "trascina in giù per ricaricare" (Chrome Android, Safari iOS) né rimbalzo della pagina:
+  durante la partita un trascinamento sbagliato non deve ricaricare e perdere il gioco.
+  Nella partita nessun gesto del browser: scorrono solo registro e pannelli.
+*/
+html, body { overscroll-behavior: none; }
+.game { touch-action: none; }
+.game .log, .game .side-body { touch-action: pan-y; overscroll-behavior: contain; }
 .game { height: 100dvh; }
 
 @media (pointer: coarse) {
